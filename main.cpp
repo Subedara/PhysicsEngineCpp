@@ -1,15 +1,21 @@
-// INCLUDES
+// ############
+// # INCLUDES #
+// ############
 
 #include <cmath>
 #include <vector>
 #include "raylib.h"
 
-// CONSTANTS
+// #############
+// # CONSTANTS #
+// #############
 
 #define SCREEN_WIDTH 800
 #define SCREEN_HEIGHT 600
 
-// WALL CLASS
+// ########
+// # WALL #
+// ########
 
 class Wall {
 public:
@@ -79,7 +85,9 @@ public:
         this->x += this->velocity_x;
         this->y += this->velocity_y; 
 
-        // GLOBAL COLLISIONS
+        // #####################
+        // # GLOBAL COLLISIONS #
+        // #####################
 
         if (this->x + this->radius >= GetScreenWidth()) {
             this->x = GetScreenWidth() - this->radius;
@@ -98,7 +106,9 @@ public:
             this->velocity_y *= -0.8;
         }
 
-        // LOCAL FLOOR COLLISIONS
+        // ##########################
+        // # LOCAL FLOOR COLLISIONS #
+        // ##########################
 
         for (int i = 0; i < floors.size(); i++) {
             bool within_x = this->x >= floors[i].rectangle.x && this->x <= (floors[i].rectangle.x + floors[i].rectangle.width);
@@ -110,7 +120,9 @@ public:
             }
         }                                                            
 
-        // LOCAL WALL COLLISIONS
+        // #########################
+        // # LOCAL WALL COLLISIONS #
+        // #########################
 
         for (int i = 0; i < walls.size(); i++) {
             bool within_y = this->y > walls[i].rectangle.y && this->y < (walls[i].rectangle.y + walls[i].rectangle.height);
@@ -131,7 +143,9 @@ public:
 
 int main() {
     
-    // INITIALIZATIONS
+    // ###################
+    // # INITIALIZATIONS #
+    // ###################
 
     InitWindow(SCREEN_WIDTH, SCREEN_HEIGHT, "Physics engine in cpp");
     SetTargetFPS(60);
@@ -148,7 +162,9 @@ int main() {
     std::vector<Floor> floors = {floor};
     std::vector<Wall> walls = {wall};
 
-    // LOGIC
+    // #########
+    // # LOGIC #
+    // #########
     
     while (!WindowShouldClose()) {
         for (int i = 0; i < balls.size(); i++) {
@@ -191,7 +207,9 @@ int main() {
         EndDrawing();
     }
 
-    // POST LOGIC
+    // ##############
+    // # POST LOGIC #
+    // ##############
 
     CloseWindow();
     return 0;
